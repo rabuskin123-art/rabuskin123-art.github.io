@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Цветочный магазин «Валентина» — свежие букеты, авторские композиции и доставка цветов.">
+    <title>Валентина — Цветочный магазин</title>
+    <style>
+        /* =========================================
+           ЦВЕТОВАЯ ПАЛИТРА И ПЕРЕМЕННЫЕ
+           ========================================= */
+        :root {
+            --bg-dark: #0f0a14;
+            --bg-card: #1a1224;
+            --accent-purple: #8a2be2;
+            --accent-light: #b57edc;
+            --accent-muted: #4a3560;
+            --text-white: #f8f5fc;
+            --text-gray: #a89bb5;
+            --radius: 12px;
+            --transition: 0.3s ease;
+        }
+
+        /* =========================================
+           БАЗОВЫЕ СТИЛИ И СБРОС
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .placeholder-box {
+            border: 1.5px dashed var(--accent-muted);
+            background-color: rgba(138, 43, 226, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            padding: 15px;
+            transition: border-color var(--transition);
+        }
+
+        .placeholder-box:hover {
+            border-color: var(--accent-light);
+        }
+
+        /* =========================================
+           ШАПКА САЙТА
+           ========================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(15, 10, 20, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--accent-muted);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-white);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-gray);
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text-white);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-purple);
+            transition: width var(--transition);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--accent-muted);
+            color: var(--text-white);
+            font-size: 1.2rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           ГЛАВНЫЙ ЭКРАН
+           ========================================= */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(138, 43, 226, 0.15) 0%, transparent 70%);
+            border-bottom: 1px solid rgba(74, 53, 96, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 strong {
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .hero-placeholder {
+            max-width: 600px;
+            min-height: 70px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background-color: var(--accent-purple);
+            color: var(--text-white);
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background-color var(--transition), transform var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-light);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           ОБЩИЕ СТИЛИ СЕКЦИЙ
+           ========================================= */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-purple);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* =========================================
+           СЕКЦИЯ «БУКЕТЫ»
+           ========================================= */
+        .bouquets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(74, 53, 96, 0.5);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.15);
+        }
+
+        .card-photo {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            font-size: 0.85rem;
+        }
+
+        .card-title {
+            min-height: 44px;
+            font-weight: 600;
+            color: var(--text-white);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .card-desc {
+            min-height: 80px;
+            flex-grow: 1;
+            font-size: 0.85rem;
+        }
+
+        .card-price {
+            min-height: 42px;
+            font-weight: 700;
+            color: var(--accent-light);
+            border-color: var(--accent-purple);
+            background-color: rgba(138, 43, 226, 0.1);
+        }
+
+        /* =========================================
+           СЕКЦИЯ «О НАС»
+           ========================================= */
+        .about-section {
+            background-color: rgba(26, 18, 36, 0.5);
+            border-top: 1px solid rgba(74, 53, 96, 0.3);
+            border-bottom: 1px solid rgba(74, 53, 96, 0.3);
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            min-height: 220px;
+            font-size: 1rem;
+        }
+
+        /* =========================================
+           СЕКЦИЯ «КОНТАКТЫ»
+           ========================================= */
+        .contacts-content {
+            max-width: 850px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contact-box {
+            min-height: 150px;
+        }
+
+        /* =========================================
+           ПОДВАЛ
+           ========================================= */
+        footer {
+            background-color: #08050b;
+            border-top: 1px solid var(--accent-muted);
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        footer .footer-brand {
+            color: var(--text-white);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* =========================================
+           КНОПКА «НАВЕРХ»
+           ========================================= */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--accent-purple);
+            color: var(--text-white);
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition), background-color var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        #scrollTopBtn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: var(--accent-light);
+            color: var(--bg-dark);
+        }
+
+        /* =========================================
+           АДАПТИВНОСТЬ
+           ========================================= */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-card);
+                border-bottom: 1px solid var(--accent-muted);
+                display: none;
+                padding: 20px;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .contacts-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= ШАПКА ================= -->
+    <header>
+        <div class="container header-inner">
+            <a href="#home" class="logo">Валентина</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Главная</a></li>
+                    <li><a href="#bouquets" class="nav-link">Букеты</a></li>
+                    <li><a href="#about" class="nav-link">О нас</a></li>
+                    <li><a href="#contacts" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= ГЛАВНАЯ ================= -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Цветочный магазин <strong>«Валентина»</strong></h1>
+            <div class="placeholder-box hero-placeholder">
+                Место для приветственного текста или слогана
+            </div>
+            <a href="#bouquets" class="btn">Перейти к букетам</a>
+        </div>
+    </section>
+
+    <!-- ================= БУКЕТЫ (8 КАРТОЧЕК) ================= -->
+    <section id="bouquets">
+        <div class="container">
+            <h2 class="section-title">Букеты</h2>
+
+            <div class="bouquets-grid">
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+
+                <article class="card">
+                    <div class="placeholder-box card-photo">Место для фото</div>
+                    <div class="placeholder-box card-title">Название букета</div>
+                    <div class="placeholder-box card-desc">Описание букета</div>
+                    <div class="placeholder-box card-price">Цена</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= О НАС ================= -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">О нас</h2>
+            <div class="placeholder-box about-content">
+                Место для текста о магазине «Валентина»
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= КОНТАКТЫ ================= -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-content">
+                <div class="placeholder-box contact-box">
+                    Место для контактной информации (адрес, телефон, режим работы)
+                </div>
+                <div class="placeholder-box contact-box">
+                    Место для ссылок на соцсети, мессенджеры или карты
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ПОДВАЛ ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-brand">Цветочный магазин «Валентина»</div>
+            <div>&copy; <span id="currentYear"></span> — Все права защищены</div>
+        </div>
+    </footer>
+
+    <!-- Кнопка «Наверх» -->
+    <button id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+    <!-- ================= СКРИПТЫ ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('open');
+                });
+            });
+
+            const sections = document.querySelectorAll('section[id]');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+
+                if (scrollY > 300) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
